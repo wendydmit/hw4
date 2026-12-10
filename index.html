@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting Customer Churn with Machine Learning</title>
+<style>
+  :root {
+    --text: #191919; --text-2: #5c5c5c; --surface: #ffffff; --panel: #f6f7f9;
+    --line: #e3e5e8; --accent: #257de0; --accent-soft: #eaf2fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface); color: var(--text);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { padding-top: 56px; padding-bottom: 40px; }
+  .kicker { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: 38px; line-height: 1.2; margin: 0 0 12px; }
+  .lede { color: var(--text-2); font-size: 19px; margin: 0; max-width: 680px; }
+  nav { position: sticky; top: 0; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line); z-index: 1; }
+  nav .wrap { display: flex; gap: 20px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; font-size: 14px; white-space: nowrap; }
+  nav a { color: var(--text-2); text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 26px; margin: 0 0 14px; padding-top: 8px; }
+  h3 { font-size: 19px; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 0; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .stat .num { font-size: 30px; font-weight: 700; line-height: 1.1; }
+  .stat .lbl { color: var(--text-2); font-size: 14px; margin-top: 4px; }
+  figure { margin: 22px 0 26px; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; display: block; }
+  figcaption { color: var(--text-2); font-size: 14px; margin-top: 8px; }
+  .table-scroll { overflow-x: auto; margin: 18px 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-2); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+  tr.chosen td { background: var(--accent-soft); font-weight: 600; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .callout { background: var(--panel); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 18px 0; }
+  ul { padding-left: 22px; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  dl.measures { margin: 0 0 14px; }
+  dl.measures dt { font-weight: 600; }
+  dl.measures dd { margin: 0 0 10px; color: var(--text); }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40px; color: var(--text-2); font-size: 14px; }
+  @media (max-width: 600px) { body { font-size: 16px; } h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">15.561 &middot; HW 4 &middot; AI-Assisted Machine Learning Project</p>
+    <h1>Predicting Customer Churn with Machine Learning</h1>
+    <p class="lede">Can a model trained on past customers spot who is about to cancel?</p>
+    <div class="stats">
+      <div class="stat"><div class="num">7,043</div><div class="lbl">telecom customers</div></div>
+      <div class="stat"><div class="num">26.5%</div><div class="lbl">of them churned</div></div>
+      <div class="stat"><div class="num">0.84</div><div class="lbl">model AUC (rule: 0.73)</div></div>
+      <div class="stat"><div class="num">66%</div><div class="lbl">of flagged customers left (rule: 43%)</div></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#problem">Problem</a>
+    <a href="#why-ml">Why ML</a>
+    <a href="#model">Model</a>
+    <a href="#measures">Measures</a>
+    <a href="#results">Results</a>
+    <a href="#factors">Risk factors</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#errors">Error handling</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="problem">
+    <h2>Problem</h2>
+    <p>Customer churn costs companies a lot of money, because acquiring a new customer usually costs more than keeping an existing one. If a company can predict which customers are likely to leave before they cancel, it can step in early with measures to prevent churn.</p>
+  </section>
+
+  <section id="why-ml">
+    <h2>Why is it appropriate for machine learning?</h2>
+    <p>Churn is a good fit for machine learning because the company has historical data on thousands of past customers, including who left and who stayed. A model can then learn from those examples to find patterns that predict churn.</p>
+    <p>Churn depends on many factors, with too many combinations for a person or a non-machine-learning method to be able to identify. Therefore, a machine learning model is able to learn these from the data of thousands of past customers to identify patterns.</p>
+    <h3>The non-AI approach: the month-to-month rule</h3>
+    <p>Without machine learning, a company could just use a rule of thumb, for example, <strong>flag everyone on a month-to-month contract as likely to leave.</strong> Month-to-month customers have no long-term commitment and can cancel at any time, while one- and two-year customers are locked in. The data supports this: 43% of month-to-month customers churned, compared with 11% on one-year contracts and 3% on two-year contracts.</p>
+    <p>The rule is easy to apply and needs no model, but on its own it is not an accurate way to predict churn, because it ignores other features that also affect whether a customer leaves. We use this rule as our non-AI baseline and compare it with the model in <a href="#results">Results</a>.</p>
+  </section>
+
+  <section id="model">
+    <h2>Machine learning model</h2>
+
+    <h3>Input, output, and data</h3>
+    <p>The data is from the <a href="https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv">IBM Telco Customer Churn dataset</a>, tracking 7,043 telecom customers across 19 features and whether or not they churned. The data is first split into 80% training and 20% test. The model uses the training data to learn and then applies what it learned to the test data.</p>
+    <p>The model takes the 19 features as input (e.g., contract type, number of months as a customer, payment method) and relies on the labels of whether or not the customers churned. It then outputs a churn risk score from 0 to 1, and customers above a chosen cutoff are flagged as likely to churn.</p>
+
+    <h3>Model choice</h3>
+    <p>Claude looked at both logistic regression and gradient boosting, and chose logistic regression. Both performed almost the same in terms of accurately predicting customer churn, but Claude ultimately went with logistic regression because it is simpler and faster, and because each factor's effect on churn can be read directly. Gradient boosting can capture more complex patterns, but it is harder to interpret.</p>
+    <p>The logistic regression model scored an AUC of 0.84, and 66% of the customers it flagged actually churned. This means that 84% of the time, it rates a customer who left as riskier than one who stayed, and of all the test-set customers the model flagged as "likely to leave," 66% actually did leave.</p>
+  </section>
+
+  <section id="measures">
+    <h2>Appropriate measures</h2>
+    <p>Accuracy is misleading because only a small share of customers in this dataset churn (26.5%). Instead, Claude used precision (of the customers we flagged, how many actually left), recall (of the customers who left, how many we caught), and AUC (how often the model rates a customer who left as riskier than one who stayed, where 0.5 is a coin flip and 1.0 is perfect). These measures focus on how well the model identifies customers who will churn.</p>
+  </section>
+
+  <section id="results">
+    <h2>Results: model vs. non-AI approach</h2>
+    <p>All approaches were scored on the same 1,409 held-out test customers, 374 of whom churned. "Rule: month-to-month" is the non-AI baseline described <a href="#why-ml">above</a>: it flags every customer on a month-to-month contract.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Approach</th><th>AUC</th><th>Precision</th><th>Recall</th><th>Accuracy</th><th>Flagged</th><th>Caught</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Predict nobody churns</td><td>0.50</td><td>&ndash;</td><td>0%</td><td>73.5%</td><td>0</td><td>0 of 374</td></tr>
+          <tr><td>Rule: month-to-month</td><td>0.73</td><td>43%</td><td>88%</td><td>65.3%</td><td>773</td><td>329 of 374</td></tr>
+          <tr class="chosen"><td>Logistic regression &#9733;</td><td>0.84</td><td>66%</td><td>56%</td><td>80.6%</td><td>318</td><td>209 of 374</td></tr>
+          <tr><td>Gradient boosting</td><td>0.84</td><td>68%</td><td>52%</td><td>80.7%</td><td>290</td><td>196 of 374</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">&#9733; = chosen model. "Rule" flags every customer on a month-to-month contract. "Caught" = churners correctly flagged, out of 374. Models use the default 0.5 cutoff; nothing was tuned on the test set.</p>
+
+    <figure>
+      <img src="figures/model_comparison.png" alt="Bar chart of precision and recall on the test set. Month-to-month rule: precision 43%, recall 88%. Logistic regression: precision 66%, recall 56%. Gradient boosting: precision 68%, recall 52%.">
+      <figcaption>The rule catches more churners, but flags 773 customers to do it and most of them would have stayed. The model's warnings are far more reliable.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Summary.</strong> The logistic regression model ranks customers by risk much better than the month-to-month rule (AUC 0.84 vs. 0.73). When it flags a customer, it is right 66% of the time, compared with 43% for the rule, so a retention team could spend its budget on the customers most likely to leave.
+    </div>
+  </section>
+
+  <section id="factors">
+    <h2>What makes a customer more likely to churn?</h2>
+    <p>The biggest churn risk factors were being a new customer (52% churn in the first 6 months), a month-to-month contract (43%), fiber optic internet (42%), and paying by electronic check (46%). Two-year contracts, automatic payments, and add-ons like tech support were linked to customers staying.</p>
+    <figure>
+      <img src="figures/churn_rate_by_group.png" alt="Four bar charts of churn rate by group. Months as a customer: 52% at 0-6 months falling to 10% after 4 years. Contract: 43% month-to-month, 11% one year, 3% two year. Internet: 42% fiber, 19% DSL, 7% none. Payment: 46% electronic check, 15-19% for other methods.">
+      <figcaption>Churn rate by customer group in the training set. The dashed line is the overall churn rate (26.5%).</figcaption>
+    </figure>
+  </section>
+
+  <section id="limitations">
+    <h2>Limitations</h2>
+    <ul>
+      <li>At the 0.5 cutoff, the model still misses about 44% of customers who leave (165 of 374). Lowering the cutoff catches more of them, at the cost of more false alarms.</li>
+      <li>The model shows patterns, not causes, so it can't prove that changing a customer's contract would keep them.</li>
+      <li>The data is a single IBM sample dataset, so the patterns may not hold for other companies or time periods.</li>
+    </ul>
+  </section>
+
+  <section id="errors">
+    <h2>Handling errors and unexpected inputs</h2>
+    <p>The code checks the data before using it and stops with a clear error message for problems like missing columns, duplicate customers, or unexpected labels. It also safely handles known issues, such as blank charges for brand-new customers and category values it hasn't seen before.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Data: IBM Telco Customer Churn sample dataset. Built for 15.561, Fall 2026.</div>
+</footer>
+
+</body>
+</html>

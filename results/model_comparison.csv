@@ -1,0 +1,5 @@
+approach,auc,pr_auc,precision,recall,accuracy,flagged,churners_caught,churners_missed,false_alarms
+Predict nobody churns,0.5,0.2654,0.0,0.0,0.7346,0,0,374,0
+Rule: flag month-to-month,0.7253,0.4063,0.4256,0.8797,0.6529,773,329,45,444
+Logistic regression,0.8421,0.6343,0.6572,0.5588,0.8055,318,209,165,109
+Gradient boosting,0.8444,0.6587,0.6759,0.5241,0.807,290,196,178,94

@@ -1,0 +1,31 @@
+term,odds_ratio,note
+InternetService_Fiber optic,3.257,vs. baseline group
+TotalCharges,1.695,per 1 standard deviation
+PaymentMethod_Electronic check,1.481,vs. baseline group
+StreamingTV_Yes,1.455,vs. baseline group
+PaperlessBilling_Yes,1.454,vs. baseline group
+StreamingMovies_Yes,1.452,vs. baseline group
+MultipleLines_Yes,1.436,vs. baseline group
+SeniorCitizen_1,1.159,vs. baseline group
+PaymentMethod_Mailed check,1.085,vs. baseline group
+DeviceProtection_Yes,1.034,vs. baseline group
+Partner_Yes,1.022,vs. baseline group
+gender_Male,1.021,vs. baseline group
+PaymentMethod_Credit card (automatic),0.979,vs. baseline group
+OnlineBackup_Yes,0.91,vs. baseline group
+OnlineSecurity_No internet service,0.842,vs. baseline group
+DeviceProtection_No internet service,0.842,vs. baseline group
+InternetService_No,0.842,vs. baseline group
+StreamingMovies_No internet service,0.842,vs. baseline group
+TechSupport_No internet service,0.842,vs. baseline group
+StreamingTV_No internet service,0.842,vs. baseline group
+OnlineBackup_No internet service,0.842,vs. baseline group
+Dependents_Yes,0.797,vs. baseline group
+MultipleLines_No phone service,0.764,vs. baseline group
+TechSupport_Yes,0.741,vs. baseline group
+OnlineSecurity_Yes,0.705,vs. baseline group
+MonthlyCharges,0.627,per 1 standard deviation
+PhoneService_Yes,0.594,vs. baseline group
+Contract_One year,0.505,vs. baseline group
+tenure,0.284,per 1 standard deviation
+Contract_Two year,0.269,vs. baseline group

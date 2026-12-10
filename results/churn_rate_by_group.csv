@@ -1,0 +1,53 @@
+feature,value,churn_rate,n,feature_spread
+Tenure (months),0-6,0.5222,1170,0.4227
+Tenure (months),7-12,0.3721,567,0.4227
+Tenure (months),13-24,0.2861,818,0.4227
+Tenure (months),25-48,0.2023,1290,0.4227
+Tenure (months),49-72,0.0995,1789,0.4227
+Contract,Month-to-month,0.4275,3102,0.3988
+Contract,One year,0.1108,1173,0.3988
+Contract,Two year,0.0287,1359,0.3988
+InternetService,DSL,0.1869,1937,0.3484
+InternetService,Fiber optic,0.4209,2483,0.3484
+InternetService,No,0.0725,1214,0.3484
+OnlineSecurity,No,0.4194,2797,0.3469
+OnlineSecurity,No internet service,0.0725,1214,0.3469
+OnlineSecurity,Yes,0.1442,1623,0.3469
+TechSupport,No,0.4175,2771,0.345
+TechSupport,No internet service,0.0725,1214,0.345
+TechSupport,Yes,0.1516,1649,0.345
+OnlineBackup,No,0.4013,2442,0.3288
+OnlineBackup,No internet service,0.0725,1214,0.3288
+OnlineBackup,Yes,0.2159,1978,0.3288
+DeviceProtection,No,0.3896,2472,0.3171
+DeviceProtection,No internet service,0.0725,1214,0.3171
+DeviceProtection,Yes,0.2279,1948,0.3171
+PaymentMethod,Bank transfer (automatic),0.1616,1244,0.3082
+PaymentMethod,Credit card (automatic),0.1492,1213,0.3082
+PaymentMethod,Electronic check,0.4574,1891,0.3082
+PaymentMethod,Mailed check,0.1928,1286,0.3082
+Monthly charges ($),<35,0.1061,1386,0.2692
+Monthly charges ($),35-70,0.2384,1363,0.2692
+Monthly charges ($),70-90,0.3753,1479,0.2692
+Monthly charges ($),90+,0.3329,1406,0.2692
+StreamingMovies,No,0.336,2217,0.2635
+StreamingMovies,No internet service,0.0725,1214,0.2635
+StreamingMovies,Yes,0.3005,2203,0.2635
+StreamingTV,No,0.3311,2226,0.2586
+StreamingTV,No internet service,0.0725,1214,0.2586
+StreamingTV,Yes,0.3054,2194,0.2586
+PaperlessBilling,No,0.1602,2303,0.1778
+PaperlessBilling,Yes,0.338,3331,0.1778
+SeniorCitizen,0,0.237,4714,0.1739
+SeniorCitizen,1,0.4109,920,0.1739
+Dependents,No,0.3135,3955,0.1616
+Dependents,Yes,0.1519,1679,0.1616
+Partner,No,0.3277,2905,0.1287
+Partner,Yes,0.199,2729,0.1287
+MultipleLines,No,0.2503,2685,0.0464
+MultipleLines,No phone service,0.2415,559,0.0464
+MultipleLines,Yes,0.2879,2390,0.0464
+PhoneService,No,0.2415,559,0.0265
+PhoneService,Yes,0.268,5075,0.0265
+gender,Female,0.2663,2801,0.0019
+gender,Male,0.2644,2833,0.0019
